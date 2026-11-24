@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.*;
 
-public class TampilanMyReaderList extends JFrame {
+public class MyReaderList extends JFrame {
     static class Buku {
         String id, judul, kategori, bab;
         boolean selesai;
