@@ -11,7 +11,7 @@ public class BookLinkedList {
     private Node tail;
     private int size;
 
-    /** Menambah buku di akhir list. */
+ 
     public void addLast(Book book) {
         Node node = new Node(book);
         if (head == null) {
@@ -32,8 +32,6 @@ public class BookLinkedList {
         }
         return null;
     }
-
-    /** Menghapus buku berdasarkan ID. Mengembalikan true jika berhasil. */
     public boolean removeById(int id) {
         Node prev = null;
         Node cur = head;
