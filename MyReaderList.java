@@ -1,71 +1,127 @@
+package com.mycompany.projectuas;
+
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.*;
 import java.io.*;
 
 public class MyReaderList extends JFrame {
+    static class Buku {
+        String id, judul, kategori, bab;
+        boolean selesai;
 
-    // ===================== MODEL =====================
-    static class Book {
-        String id, title, category;
-        int chapter;
-        Book(String id, String title, String category, int chapter) {
-            this.id = id; this.title = title; this.category = category; this.chapter = chapter;
+        Buku(String id, String judul, String kategori, String bab, boolean selesai) {
+            this.id = id;
+            this.judul = judul;
+            this.kategori = kategori;
+            this.bab = bab;
+            this.selesai = selesai;
+        }
+
+        public String toString() {
+            return id + " | " + judul + " | " + kategori + " | Bab " + bab
+                    + " | " + (selesai ? "Selesai" : "Belum selesai");
         }
     }
 
-    // ---------- Linked List (daftar komik/novel) ----------
-    static class Node {
-        Book data; Node next;
-        Node(Book d) { data = d; }
+    static class Simpul {
+        Buku data;
+        Simpul berikut;
+
+        Simpul(Buku data) {
+            this.data = data;
+        }
     }
 
-    static class BookList {
-        Node head;
+    static class DaftarBuku {
+        Simpul kepala;
 
-        // Insertion
-        void insert(Book b) {
-            Node n = new Node(b);
-            if (head == null) { head = n; return; }
-            Node c = head;
-            while (c.next != null) c = c.next;
-            c.next = n;
-        }
-
-        // Deletion
-        boolean delete(String id) {
-            if (head == null) return false;
-            if (head.data.id.equals(id)) { head = head.next; return true; }
-            Node c = head;
-            while (c.next != null) {
-                if (c.next.data.id.equals(id)) { c.next = c.next.next; return true; }
-                c = c.next;
+        void tambah(Buku buku) {
+            Simpul baru = new Simpul(buku);
+            if (kepala == null) {
+                kepala = baru;
+            } else {
+                Simpul bantu = kepala;
+                while (bantu.berikut != null) bantu = bantu.berikut;
+                bantu.berikut = baru;
             }
-            return false;
         }
 
-        // Searching (ID persis atau judul mengandung kata kunci)
-        Book search(String key) {
-            for (Node c = head; c != null; c = c.next) {
-                if (c.data.id.equalsIgnoreCase(key) ||
-                    c.data.title.toLowerCase().contains(key.toLowerCase())) return c.data;
+        Buku cari(String kata) {
+            Simpul bantu = kepala;
+            while (bantu != null) {
+                if (bantu.data.id.equalsIgnoreCase(kata)
+                        || bantu.data.judul.equalsIgnoreCase(kata)) return bantu.data;
+                bantu = bantu.berikut;
             }
             return null;
         }
 
-        // Sorting berdasarkan judul (bubble sort, tukar isi node)
-        void sortByTitle() {
-            if (head == null) return;
-            boolean swapped;
-            do {
-                swapped = false;
-                for (Node c = head; c.next != null; c = c.next) {
-                    if (c.data.title.compareToIgnoreCase(c.next.data.title) > 0) {
-                        Book tmp = c.data; c.data = c.next.data; c.next.data = tmp;
-                        swapped = true;
+        boolean hapus(String id) {
+            if (kepala == null) return false;
+            if (kepala.data.id.equalsIgnoreCase(id)) {
+                kepala = kepala.berikut;
+                return true;
+            }
+            Simpul bantu = kepala;
+            while (bantu.berikut != null) {
+                if (bantu.berikut.data.id.equalsIgnoreCase(id)) {
+                    bantu.berikut = bantu.berikut.berikut;
+                    return true;
+                }
+                bantu = bantu.berikut;
+            }
+            return false;
+        }
+
+        void urutkan() {
+            for (Simpul a = kepala; a != null; a = a.berikut) {
+                for (Simpul b = a.berikut; b != null; b = b.berikut) {
+                    if (a.data.judul.compareToIgnoreCase(b.data.judul) > 0) {
+                        Buku sementara = a.data;
+                        a.data = b.data;
+                        b.data = sementara;
                     }
                 }
-            } while (swapped);
+            }
+        }
+
+        String tampilkan() {
+            String hasil = "";
+            Simpul bantu = kepala;
+            while (bantu != null) {
+                hasil += bantu.data + "\n";
+                bantu = bantu.berikut;
+            }
+            return hasil.isEmpty() ? "Belum ada buku." : hasil;
         }
     }
+
+    static class Riwayat {
+        String[] data = new String[10];
+        int atas = -1;
+
+        void tambah(String judul) {
+            if (atas == 9) {
+                for (int i = 0; i < 9; i++) data[i] = data[i + 1];
+                atas--;
+            }
+            data[++atas] = judul;
+        }
+
+        String tampilkan() {
+            String hasil = "";
+            for (int i = atas; i >= 0; i--) hasil += data[i] + "\n";
+            return hasil.isEmpty() ? "Riwayat masih kosong." : hasil;
+        }
+    }
+
+    DaftarBuku daftar = new DaftarBuku();
+    Riwayat riwayat = new Riwayat();
+    String[] kategori = new String[50];
+    int jumlahKategori = 0;
+
+    JTextField id = new JTextField();
+    JTextField judul = new JTextField();
+    JTextField jenis = new JTextField();
+    JTextField bab = new JTextField();
+    JTextArea area = new JTextArea();
