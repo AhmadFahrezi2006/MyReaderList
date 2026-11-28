@@ -16,7 +16,6 @@ public class Book {
         setLastReadChapter(lastReadChapter);
     }
 
-    // ---------- Getter ----------
     public int getId()              { return id; }
     public String getTitle()        { return title; }
     public String getAuthor()       { return author; }
@@ -24,14 +23,12 @@ public class Book {
     public int getTotalChapters()   { return totalChapters; }
     public int getLastReadChapter() { return lastReadChapter; }
 
-    // ---------- Setter ----------
     public void setTitle(String title)         { this.title = clean(title); }
     public void setAuthor(String author)       { this.author = clean(author); }
     public void setPublisher(String publisher) { this.publisher = clean(publisher); }
 
     public void setTotalChapters(int totalChapters) {
         this.totalChapters = Math.max(0, totalChapters);
-        // pastikan chapter terakhir dibaca tidak melebihi total
         if (lastReadChapter > this.totalChapters) {
             lastReadChapter = this.totalChapters;
         }
@@ -43,14 +40,12 @@ public class Book {
         this.lastReadChapter = chapter;
     }
 
-    // ---------- Format file TXT ----------
     /** Format: id|title|author|publisher|totalChapters|lastReadChapter */
     public String toFileString() {
         return id + "|" + title + "|" + author + "|" + publisher + "|"
                 + totalChapters + "|" + lastReadChapter;
     }
 
-    /** Mengubah satu baris TXT menjadi objek Book. Mengembalikan null jika format salah. */
     public static Book fromFileString(String line) {
         if (line == null || line.trim().isEmpty()) return null;
         String[] p = line.split("\\|", -1);
@@ -66,7 +61,6 @@ public class Book {
         }
     }
 
-    /** Karakter '|' dan baris baru dibuang agar tidak merusak format file. */
     private static String clean(String s) {
         if (s == null) return "";
         return s.replace("|", "/").replace("\n", " ").replace("\r", " ").trim();

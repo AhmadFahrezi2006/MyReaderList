@@ -1,6 +1,5 @@
 public class BookLinkedList {
 
-    // Node sebagai nested class agar jumlah file .java tetap 6
     private static class Node {
         Book data;
         Node next;
@@ -11,7 +10,6 @@ public class BookLinkedList {
     private Node tail;
     private int size;
 
- 
     public void addLast(Book book) {
         Node node = new Node(book);
         if (head == null) {
@@ -23,7 +21,6 @@ public class BookLinkedList {
         size++;
     }
 
-
     public Book findById(int id) {
         Node cur = head;
         while (cur != null) {
@@ -32,14 +29,15 @@ public class BookLinkedList {
         }
         return null;
     }
+
     public boolean removeById(int id) {
         Node prev = null;
         Node cur = head;
         while (cur != null) {
             if (cur.data.getId() == id) {
-                if (prev == null) head = cur.next;   /
+                if (prev == null) head = cur.next;
                 else prev.next = cur.next;
-                if (cur == tail) tail = prev;        
+                if (cur == tail) tail = prev;
                 size--;
                 return true;
             }
@@ -49,7 +47,6 @@ public class BookLinkedList {
         return false;
     }
 
-  
     public int generateNextId() {
         int max = 0;
         Node cur = head;

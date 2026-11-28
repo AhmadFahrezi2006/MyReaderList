@@ -3,6 +3,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 
 public class FileManager {
@@ -12,7 +13,6 @@ public class FileManager {
     private static final Path CATEGORIES_FILE = Paths.get(DATA_DIR, "categories.txt");
     private static final Path HISTORY_FILE    = Paths.get(DATA_DIR, "history.txt");
 
-    /** Data satu kategori: nama + array ID buku. Nested class agar file tetap 6. */
     public static class CategoryData {
         public String name;
         public int[] bookIds;
@@ -23,7 +23,6 @@ public class FileManager {
         }
     }
 
-    /** Membuat folder dan file kosong jika belum ada. */
     public void ensureFilesExist() {
         try {
             Files.createDirectories(Paths.get(DATA_DIR));
@@ -35,11 +34,7 @@ public class FileManager {
         }
     }
 
-    // =====================================================
-    //  BOOKS
-    // =====================================================
-
-    /** Memuat semua buku dari books.txt ke dalam BookLinkedList. */
+    // ---------- BOOKS ----------
     public BookLinkedList loadBooks() {
         BookLinkedList list = new BookLinkedList();
         for (String line : readLines(BOOKS_FILE)) {
@@ -49,7 +44,6 @@ public class FileManager {
         return list;
     }
 
-    /** Menyimpan seluruh isi BookLinkedList ke books.txt. */
     public void saveBooks(BookLinkedList list) {
         Book[] books = list.toArray();
         String[] lines = new String[books.length];
@@ -59,11 +53,7 @@ public class FileManager {
         writeLines(BOOKS_FILE, lines);
     }
 
-    // =====================================================
-    //  CATEGORIES
-    // =====================================================
-
-    /** Memuat semua kategori dari categories.txt. */
+    // ---------- CATEGORIES ----------
     public CategoryData[] loadCategories() {
         String[] lines = readLines(CATEGORIES_FILE);
         CategoryData[] temp = new CategoryData[lines.length];
@@ -85,7 +75,6 @@ public class FileManager {
         return result;
     }
 
-    /** Menyimpan semua kategori ke categories.txt. */
     public void saveCategories(CategoryData[] categories) {
         String[] lines = new String[categories.length];
         for (int i = 0; i < categories.length; i++) {
@@ -101,11 +90,7 @@ public class FileManager {
         writeLines(CATEGORIES_FILE, lines);
     }
 
-    // =====================================================
-    //  HISTORY
-    // =====================================================
-
-    /** Memuat riwayat ke HistoryManager (urutan file: terlama dulu). */
+    // ---------- HISTORY ----------
     public HistoryManager loadHistory() {
         HistoryManager history = new HistoryManager();
         for (String line : readLines(HISTORY_FILE)) {
@@ -118,7 +103,6 @@ public class FileManager {
         return history;
     }
 
-    /** Menyimpan riwayat ke history.txt (terlama dulu, terbaru paling bawah). */
     public void saveHistory(HistoryManager history) {
         int[] ids = history.toArrayOldestFirst();
         String[] lines = new String[ids.length];
@@ -128,11 +112,7 @@ public class FileManager {
         writeLines(HISTORY_FILE, lines);
     }
 
-    // =====================================================
-    //  HELPER
-    // =====================================================
-
-    /** Mengubah "1,2,3" menjadi int[] {1,2,3}. Nilai yang rusak dilewati. */
+    // ---------- HELPER ----------
     private int[] parseIds(String text) {
         if (text == null || text.trim().isEmpty()) return new int[0];
 
@@ -151,7 +131,6 @@ public class FileManager {
         return result;
     }
 
-    /** Membuang karakter '|' , ',' dan baris baru dari nama kategori. */
     private String cleanName(String s) {
         if (s == null) return "";
         return s.replace("|", " ").replace(",", " ")
@@ -172,7 +151,7 @@ public class FileManager {
     private void writeLines(Path path, String[] lines) {
         try {
             Files.createDirectories(path.getParent());
-            Files.write(path, java.util.Arrays.asList(lines), StandardCharsets.UTF_8);
+            Files.write(path, Arrays.asList(lines), StandardCharsets.UTF_8);
         } catch (IOException e) {
             System.err.println("Gagal menulis " + path + ": " + e.getMessage());
         }
