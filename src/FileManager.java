@@ -12,7 +12,7 @@ public class FileManager {
     private static final Path CATEGORIES_FILE = Paths.get(DATA_DIR, "categories.txt");
     private static final Path HISTORY_FILE    = Paths.get(DATA_DIR, "history.txt");
 
-    /** Data satu kategori: nama + array ID buku. Nested class agar file tetap 6. */
+ 
     public static class CategoryData {
         public String name;
         public int[] bookIds;
@@ -35,11 +35,6 @@ public class FileManager {
         }
     }
 
-    // =====================================================
-    //  BOOKS
-    // =====================================================
-
-    /** Memuat semua buku dari books.txt ke dalam BookLinkedList. */
     public BookLinkedList loadBooks() {
         BookLinkedList list = new BookLinkedList();
         for (String line : readLines(BOOKS_FILE)) {
@@ -49,7 +44,7 @@ public class FileManager {
         return list;
     }
 
-    /** Menyimpan seluruh isi BookLinkedList ke books.txt. */
+   
     public void saveBooks(BookLinkedList list) {
         Book[] books = list.toArray();
         String[] lines = new String[books.length];
@@ -59,11 +54,6 @@ public class FileManager {
         writeLines(BOOKS_FILE, lines);
     }
 
-    // =====================================================
-    //  CATEGORIES
-    // =====================================================
-
-    /** Memuat semua kategori dari categories.txt. */
     public CategoryData[] loadCategories() {
         String[] lines = readLines(CATEGORIES_FILE);
         CategoryData[] temp = new CategoryData[lines.length];
@@ -85,7 +75,7 @@ public class FileManager {
         return result;
     }
 
-    /** Menyimpan semua kategori ke categories.txt. */
+
     public void saveCategories(CategoryData[] categories) {
         String[] lines = new String[categories.length];
         for (int i = 0; i < categories.length; i++) {
@@ -101,24 +91,18 @@ public class FileManager {
         writeLines(CATEGORIES_FILE, lines);
     }
 
-    // =====================================================
-    //  HISTORY
-    // =====================================================
-
-    /** Memuat riwayat ke HistoryManager (urutan file: terlama dulu). */
     public HistoryManager loadHistory() {
         HistoryManager history = new HistoryManager();
         for (String line : readLines(HISTORY_FILE)) {
             try {
                 history.push(Integer.parseInt(line.trim()));
             } catch (NumberFormatException e) {
-                // baris rusak dilewati
+
             }
         }
         return history;
     }
 
-    /** Menyimpan riwayat ke history.txt (terlama dulu, terbaru paling bawah). */
     public void saveHistory(HistoryManager history) {
         int[] ids = history.toArrayOldestFirst();
         String[] lines = new String[ids.length];
@@ -128,9 +112,7 @@ public class FileManager {
         writeLines(HISTORY_FILE, lines);
     }
 
-    // =====================================================
-    //  HELPER
-    // =====================================================
+
 
     /** Mengubah "1,2,3" menjadi int[] {1,2,3}. Nilai yang rusak dilewati. */
     private int[] parseIds(String text) {
@@ -143,7 +125,7 @@ public class FileManager {
             try {
                 temp[count++] = Integer.parseInt(p.trim());
             } catch (NumberFormatException e) {
-                // dilewati
+   
             }
         }
         int[] result = new int[count];
