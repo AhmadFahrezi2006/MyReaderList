@@ -44,13 +44,12 @@ public class Book {
     }
 
     // ---------- Format file TXT ----------
-    /** Format: id|title|author|publisher|totalChapters|lastReadChapter */
     public String toFileString() {
         return id + "|" + title + "|" + author + "|" + publisher + "|"
                 + totalChapters + "|" + lastReadChapter;
     }
 
-    /** Mengubah satu baris TXT menjadi objek Book. Mengembalikan null jika format salah. */
+
     public static Book fromFileString(String line) {
         if (line == null || line.trim().isEmpty()) return null;
         String[] p = line.split("\\|", -1);
@@ -72,7 +71,6 @@ public class Book {
         return s.replace("|", "/").replace("\n", " ").replace("\r", " ").trim();
     }
 
-    @Override
     public String toString() {
         return title + "  (" + lastReadChapter + "/" + totalChapters + ")";
     }
