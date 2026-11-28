@@ -11,7 +11,7 @@ public class BookLinkedList {
     private Node tail;
     private int size;
 
-    /** Menambah buku di akhir list. */
+ 
     public void addLast(Book book) {
         Node node = new Node(book);
         if (head == null) {
@@ -23,7 +23,7 @@ public class BookLinkedList {
         size++;
     }
 
-    /** Mencari buku berdasarkan ID. Mengembalikan null jika tidak ada. */
+
     public Book findById(int id) {
         Node cur = head;
         while (cur != null) {
@@ -32,16 +32,14 @@ public class BookLinkedList {
         }
         return null;
     }
-
-    /** Menghapus buku berdasarkan ID. Mengembalikan true jika berhasil. */
     public boolean removeById(int id) {
         Node prev = null;
         Node cur = head;
         while (cur != null) {
             if (cur.data.getId() == id) {
-                if (prev == null) head = cur.next;   // hapus head
+                if (prev == null) head = cur.next;   /
                 else prev.next = cur.next;
-                if (cur == tail) tail = prev;        // hapus tail
+                if (cur == tail) tail = prev;        
                 size--;
                 return true;
             }
@@ -51,7 +49,7 @@ public class BookLinkedList {
         return false;
     }
 
-    /** Menghasilkan ID baru yang unik (ID terbesar + 1). */
+  
     public int generateNextId() {
         int max = 0;
         Node cur = head;
@@ -62,7 +60,6 @@ public class BookLinkedList {
         return max + 1;
     }
 
-    /** Mengubah isi list menjadi array (berguna untuk ditampilkan di GUI). */
     public Book[] toArray() {
         Book[] arr = new Book[size];
         Node cur = head;
