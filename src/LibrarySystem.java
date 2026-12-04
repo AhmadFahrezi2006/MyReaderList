@@ -170,8 +170,7 @@ public class LibrarySystem {
         return book;
     }
 
-    public boolean updateBook(int id, String title, String author,
-                              String publisher, int totalChapters) {
+    public boolean updateBook(int id, String title, String author, String publisher, int totalChapters) {
         Book b = books.findById(id);
         if (b == null || title == null || title.trim().isEmpty()) return false;
 

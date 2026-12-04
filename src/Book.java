@@ -40,7 +40,6 @@ public class Book {
         this.lastReadChapter = chapter;
     }
 
-    /** Format: id|title|author|publisher|totalChapters|lastReadChapter */
     public String toFileString() {
         return id + "|" + title + "|" + author + "|" + publisher + "|"
                 + totalChapters + "|" + lastReadChapter;
